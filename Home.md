@@ -17,3 +17,5 @@ cmake {source_dir} \
 ````
 setting up the standard CMake build, but also pointing the backend to the frontend installation prefix.
 
+For Spack installation, visit our Spack package repo [here](https://github.com/DARMA-tasking/darma-spack): 
+
