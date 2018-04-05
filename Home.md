@@ -41,3 +41,11 @@ DARMA backends are required to provide CMake variables DARMA_CXX_COMPILER and DA
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${DARMA_CXX_FLAGS}")
 set(CMAKE_CXX_COMPILER "${DARMA_CXX_COMPILER}")
 ````
+
+## MPI Interoperability Mode
+Everything is almost exactly the same if your project is not a full DARMA project, but only uses DARMA kernels in MPI interoperability mode. For this, simple change your CMakeLists.txt to use:
+````
+find_package(darma)
+target_link_libraries(myproj darma_interop)
+````
+Every DARMA backend (that supports MPI interoperability) is required to also provide darma_interop.
