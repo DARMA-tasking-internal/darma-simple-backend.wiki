@@ -13,9 +13,27 @@ Once completed, the only important flags are:
 cmake {source_dir} \
  -DCMAKE_INSTALL_PREFIX=... \
  -DCMAKE_CXX_COMPILER=... \
- -DDARMA_ROOT=${fronted_prefix}
+ -Ddarma_frontend_DIR=${fronted_prefix}
 ````
 setting up the standard CMake build, but also pointing the backend to the frontend installation prefix.
 
 For Spack installation, visit our Spack package repo [here](https://github.com/DARMA-tasking/darma-spack): 
+
+# Building external applications with the DARMA simple backend
+Per DARMA requirements, each valid DARMA backend must install a CMake package called 'darma' (or PkgConfig for non-cmake build system). The application then only needs to include in its CMakeLists.txt:
+````
+find_package(darma)
+target_link_libraries(myproj darma)
+````
+During configuration of your DARMA application, simply configure with
+````
+-Ddarma_DIR=path/to/simple-backend/cmake
+````
+pointing CMake to a valid installed darmaConfig.cmake file. The simple backend will provide one possible darma CMake package for on-node development and initial debugging. However, if wishing to run your application later with a different (possibly distributed DARMA backend) simple change your configuration
+````
+-Ddarma_DIR=path/to/other-backend/cmake
+````
+Your DARMA application will now grab a different backend's CMake package and configure appropriately for that.
+NO CHANGES to your application source or CMake files should ever be required when building with different backends - only the options passed to the cmake configuration.
+
 
